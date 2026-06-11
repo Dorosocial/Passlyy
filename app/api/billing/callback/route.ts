@@ -54,7 +54,7 @@ export async function GET(req: Request) {
           plan,
           status: 'active',
           paystack_reference: reference,
-          amount_pesewas: result.data.amount,
+          amount_cedis: result.data.amount,
           currency: result.data.currency,
           expires_at: expiresAt.toISOString(),
         },

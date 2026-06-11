@@ -6,7 +6,7 @@ CREATE TABLE subscriptions (
   status TEXT NOT NULL DEFAULT 'active'
     CHECK (status IN ('active', 'expired', 'cancelled')),
   paystack_reference TEXT UNIQUE NOT NULL,
-  amount_pesewas INT NOT NULL,
+  amount_cedis INT NOT NULL,
   currency TEXT DEFAULT 'GHS',
   started_at TIMESTAMPTZ DEFAULT NOW(),
   expires_at TIMESTAMPTZ NOT NULL,

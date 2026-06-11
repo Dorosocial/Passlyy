@@ -3,7 +3,7 @@ import crypto from 'crypto';
 export const PLANS = {
   pro: {
     name: 'Pro',
-    amountPesewas: 15000,
+    amount: 150,
     amountDisplay: 'GH₵150',
     currency: 'GHS',
     durationDays: 30,
@@ -11,7 +11,7 @@ export const PLANS = {
   },
   premium: {
     name: 'Premium',
-    amountPesewas: 30000,
+    amount: 300,
     amountDisplay: 'GH₵300',
     currency: 'GHS',
     durationDays: 30,
@@ -30,7 +30,7 @@ export function verifyWebhookSignature(rawBody: string, signature: string): bool
 
 export async function initializeTransaction(params: {
   email: string;
-  amountPesewas: number;
+  amount: number;
   reference: string;
   callbackUrl: string;
   metadata: Record<string, string>;
@@ -44,7 +44,7 @@ export async function initializeTransaction(params: {
     },
     body: JSON.stringify({
       email: params.email,
-      amount: params.amountPesewas,
+      amount: params.amount,
       reference: params.reference,
       callback_url: params.callbackUrl,
       metadata: params.metadata,

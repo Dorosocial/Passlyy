@@ -31,7 +31,7 @@ export async function POST(req: Request) {
 
     const result = await initializeTransaction({
       email: (profile.email ?? user.email)!,
-      amountPesewas: planConfig.amountPesewas,
+      amount: planConfig.amount,
       reference,
       callbackUrl,
       metadata: {

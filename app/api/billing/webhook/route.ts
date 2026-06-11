@@ -76,7 +76,7 @@ export async function POST(req: Request) {
         plan,
         status: 'active',
         paystack_reference: charge.reference,
-        amount_pesewas: charge.amount,
+        amount_cedis: charge.amount,
         currency: charge.currency,
         expires_at: expiresAt.toISOString(),
       },
