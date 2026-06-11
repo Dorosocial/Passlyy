@@ -1,6 +1,9 @@
 import { createServerClient } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
 
+// Routes that require Premium tier
+const PREMIUM_ROUTES = ['/rooms'];
+
 export async function middleware(request: NextRequest) {
   let supabaseResponse = NextResponse.next({ request });
 
@@ -29,7 +32,7 @@ export async function middleware(request: NextRequest) {
 
   const { pathname } = request.nextUrl;
 
-  const protectedPaths = ['/dashboard', '/study', '/quiz', '/progress', '/rooms'];
+  const protectedPaths = ['/dashboard', '/study', '/quiz', '/progress', '/rooms', '/settings'];
   const isProtected = protectedPaths.some((p) => pathname.startsWith(p));
   const isAuthPage = pathname === '/login' || pathname === '/signup';
 
@@ -43,6 +46,23 @@ export async function middleware(request: NextRequest) {
     const url = request.nextUrl.clone();
     url.pathname = '/dashboard';
     return NextResponse.redirect(url);
+  }
+
+  // Tier enforcement for Premium-gated routes.
+  // We do a single DB call only when the route actually requires it.
+  if (user && PREMIUM_ROUTES.some((r) => pathname.startsWith(r))) {
+    const { data: profile } = await supabase
+      .from('profiles')
+      .select('subscription_tier')
+      .eq('id', user.id)
+      .single();
+
+    if (profile?.subscription_tier !== 'premium') {
+      const url = request.nextUrl.clone();
+      url.pathname = '/upgrade';
+      url.searchParams.set('highlight', 'premium');
+      return NextResponse.redirect(url);
+    }
   }
 
   return supabaseResponse;

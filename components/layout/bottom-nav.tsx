@@ -2,13 +2,14 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, Plus, BarChart3, Users } from 'lucide-react';
+import { Home, Plus, BarChart3, Users, Settings } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const navItems = [
   { href: '/dashboard', label: 'Home', icon: Home },
   { href: '/progress', label: 'Progress', icon: BarChart3 },
   { href: '/rooms', label: 'Rooms', icon: Users },
+  { href: '/settings', label: 'Account', icon: Settings },
 ];
 
 export default function BottomNav() {
@@ -46,8 +47,7 @@ export default function BottomNav() {
           <span className="text-[10px] font-medium text-gray-400 mt-0.5">Study</span>
         </div>
 
-        {/* Spacer to balance the centre button */}
-        <div className="min-w-[56px]" />
+        {/* no spacer needed — 4 items + centre button = 5 slots */}
       </div>
     </nav>
   );
